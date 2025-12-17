@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Maiden Tour 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace; /* Fonte moderna e futurista para elegância */
+            background-image: url('RFYL_26_Ticketheader.jpg'); /* Imagem anexada como plano de fundo */
+            background-size: 100% 100%; /* Ajusta perfeitamente à tela sem cortar (preenche toda a área) */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Fundo fixo para parallax sutil */
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Overlay semi-transparente para melhorar legibilidade sobre a imagem */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Escurece levemente o fundo */
+            z-index: 1;
+        }
+
+        /* Container principal com perspectiva 3D e posicionamento sobre o overlay */
+        .countdown-container {
+            text-align: center;
+            perspective: 1200px; /* Perspectiva aprimorada para mais profundidade 3D */
+            padding: 20px;
+            position: relative;
+            z-index: 2; /* Acima do overlay */
+            backdrop-filter: blur(5px); /* Efeito de vidro fosco para elegância */
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            letter-spacing: 2px;
+            transform: rotateX(10deg) translateZ(20px); /* Elevação 3D no título */
+            transition: transform 0.5s ease;
+            background: linear-gradient(45deg, #fff, #a8a8a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h1:hover {
+            transform: rotateX(0deg) translateZ(30px); /* Animação 3D suave no hover */
+        }
+
+        /* Container do contador com rotação 3D sutil e espaçamento elegante */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px; /* Mais espaço para elegância */
+            transform-style: preserve-3d;
+            transform: rotateX(8deg) rotateY(5deg) translateZ(10px); /* Profundidade 3D global */
+            transition: transform 0.6s ease;
+        }
+
+        .countdown:hover {
+            transform: rotateX(0deg) rotateY(0deg) translateZ(20px); /* Interatividade aprimorada */
+        }
+
+        /* Unidade de tempo com design glassmorphism para sofisticação */
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(15px); /* Efeito de vidro mais pronunciado */
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform-style: preserve-3d;
+            transition: all 0.4s ease;
+            min-width: 120px; /* Largura mínima para equilíbrio */
+        }
+
+        .time-unit:hover {
+            transform: translateZ(30px) rotateY(15deg) scale(1.05); /* Elevação e escala 3D no hover */
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Container dos dígitos com perspectiva e animação de entrada */
+        .digits {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            perspective: 600px;
+        }
+
+        /* Cada dígito com design 3D mais refinado: gradiente metálico e animação */
+        .digit {
+            width: 70px;
+            height: 90px;
+            background: linear-gradient(145deg, #2c3e50, #34495e, #1a252f); /* Gradiente metálico para elegância */
+            border: 2px solid #3498db;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #ecf0f1;
+            text-shadow: 
+                2px 2px 4px rgba(0, 0, 0, 0.8),
+                0 0 10px rgba(52, 152, 219, 0.5); /* Brilho neon para sofisticação */
+            transform-style: preserve-3d;
+            transform: rotateX(20deg) rotateY(10deg) translateZ(5px); /* Inclinação 3D aprimorada */
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transição suave e elástica */
+            box-shadow: 
+                0 8px 16px rgba(0, 0, 0, 0.3),
+                inset 0 4px 8px rgba(255, 255, 255, 0.1),
+                0 0 20px rgba(52, 152, 219, 0.2); /* Sombras múltiplas para realismo 3D */
+            animation: pulse 2s infinite alternate; /* Animação sutil de pulso para vitalidade */
+        }
+
+        @keyframes pulse {
+            0% { transform: rotateX(20deg) rotateY(10deg) translateZ(5px) scale(1); }
+            100% { transform: rotateX(20deg) rotateY(10deg) translateZ(5px) scale(1.02); }
+        }
+
+        .digit:hover {
+            transform: rotateX(0deg) rotateY(0deg) translateZ(15px) scale(1.1); /* Hover mais dinâmico */
+            box-shadow: 
+                0 12px 24px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(52, 152, 219, 0.6);
+        }
+
+        /* Efeito de transição para mudanças de dígito (atualizado via JS) */
+        .digit.change {
+            animation: flip 0.6s ease-in-out;
+        }
+
+        @keyframes flip {
+            0% { transform: rotateX(0deg) rotateY(0deg) translateZ(5px); }
+            50% { transform: rotateX(90deg) rotateY(180deg) translateZ(5px); }
+            100% { transform: rotateX(20deg) rotateY(10deg) translateZ(5px); }
+        }
+
+        /* Label com elevação 3D e estilo refinado */
+        .label {
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.95;
+            transform: translateZ(10px); /* Elevação 3D */
+            color: #bdc3c7;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Mensagem quando o tempo acaba, com estilo elegante */
+        .expired {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #e74c3c;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            transform: rotateX(10deg) translateZ(20px);
+            letter-spacing: 2px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: rotateX(30deg) translateZ(0px); }
+            to { opacity: 1; transform: rotateX(10deg) translateZ(20px); }
+        }
+
+        /* Responsividade aprimorada para diferentes tamanhos de tela */
+        @media (max-width: 768px) {
+            .countdown {
+                flex-direction: column;
+                gap: 30px;
+                transform: rotateX(5deg) translateZ(5px); /* Reduz rotação em mobile */
+            }
+
+            .time-unit {
+                padding: 15px;
+                min-width: 100px;
+            }
+
+            .digit {
+                width: 60px;
+                height: 80px;
+                font-size: 2em;
+                transform: rotateX(10deg) rotateY(5deg) translateZ(3px);
+            }
+
+            h1 {
+                font-size: 2.2em;
+                margin-bottom: 30px;
+            }
+
+            .countdown-container {
+                padding: 15px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .digits {
+                gap: 5px;
+            }
+
+            .digit {
+                width: 50px;
+                height: 70px;
+                font-size: 1.5em;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .countdown {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-container">
+        <h1>IRON MAIDEN - 50 ANOS</h1>
+        <div class="countdown" id="countdown">
+            <!-- As unidades serão inseridas dinamicamente via JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Data e hora de destino fixas
+        const targetDate = new Date('2026-10-25T16:00:00').getTime();
+
+        // Elemento do contador
+        const countdownElement = document.getElementById('countdown');
+
+        // Armazenar referências aos dígitos atuais para animações de transição
+        let currentDigits = {};
+
+        // Função para formatar o valor com zeros à esquerda (ex: 05 para 5)
+        function padZero(num, digits = 2) {
+            return num.toString().padStart(digits, '0');
+        }
+
+        // Função para criar o HTML de uma unidade de tempo (ex: dias), com IDs para tracking
+        function createTimeUnit(value, label, maxDigits = 2, unitKey) {
+            const valueStr = padZero(value, maxDigits);
+            let digitsHtml = '';
+            for (let i = 0; i < valueStr.length; i++) {
+                const digitId = `${unitKey}-digit-${i}`;
+                digitsHtml += `<div class="digit" id="${digitId}">${valueStr[i]}</div>`;
+            }
+            return `
+                <div class="time-unit">
+                    <div class="digits">${digitsHtml}</div>
+                    <div class="label">${label}</div>
+                </div>
+            `;
+        }
+
+        // Função para animar mudança de dígito (adiciona classe para flip)
+        function animateDigitChange(digitElement, newValue) {
+            if (digitElement) {
+                digitElement.classList.add('change');
+                digitElement.textContent = newValue;
+                setTimeout(() => {
+                    digitElement.classList.remove('change');
+                }, 600); // Duração da animação
+            }
+        }
+
+        // Função principal para calcular e atualizar o contador
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+
+            // Se o tempo acabou, exibe mensagem final
+            if (timeLeft <= 0) {
+                countdownElement.innerHTML = '<div class="expired">Tempo Esgotado!</div>';
+                return; // Para a execução
+            }
+
+            // Cálculos do tempo restante
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            // Monta o HTML com as unidades (usa chaves para tracking de dígitos)
+            let html = '';
+            html += createTimeUnit(days, 'Dias', 3, 'days'); // Dias podem ter 3 dígitos
+            html += createTimeUnit(hours, 'Horas', 2, 'hours');
+            html += createTimeUnit(minutes, 'Minutos', 2, 'minutes');
+            html += createTimeUnit(seconds, 'Segundos', 2, 'seconds');
+
+            // Atualiza o DOM
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            countdownElement.innerHTML = html;
+
+            // Anima mudanças nos dígitos existentes (para transições suaves)
+            const units = [
+                { value: days, key: 'days', digits: 3 },
+                { value: hours, key: 'hours', digits: 2 },
+                { value: minutes, key: 'minutes', digits: 2 },
+                { value: seconds, key: 'seconds', digits: 2 }
+            ];
+
+            let globalIndex = 0;
+            units.forEach(unit => {
+                const valueStr = padZero(unit.value, unit.digits).toString();
+                for (let i = 0; i < valueStr.length; i++) {
+                    const digitId = `${unit.key}-digit-${i}`;
+                    const digitElement = document.getElementById(digitId);
+                    const oldValue = currentDigits[digitId] || valueStr[i];
+                    if (oldValue !== valueStr[i]) {
+                        animateDigitChange(digitElement, valueStr[i]);
+                    }
+                    currentDigits[digitId] = valueStr[i];
+                    globalIndex++;
+                }
+            });
+        }
+
+        // Inicializa o contador imediatamente
+        updateCountdown();
+
+        // Atualiza a cada segundo (1000ms)
+        const intervalId = setInterval(() => {
+            updateCountdown();
+            // Para o intervalo se o tempo acabou
+            if (targetDate - new Date().getTime() <= 0) {
+                clearInterval(intervalId);
+            }
+        }, 1000);
+
+        // Limpeza: Para o intervalo ao descarregar a página
+        window.addEventListener('beforeunload', () => {
+            clearInterval(intervalId);
+        });
+    </script>
+</body>
+</html>
